@@ -1,0 +1,55 @@
+<!DOCTYPE html> <!-- Declares this file as an HTML5 document -->
+<html lang="en"> <!-- Root element specify language as English -->
+<head> <!-- Head section for metadata and links -->
+    <meta charset="UTF-8"> <!-- Sets character encoding to UTF-8 for special characters -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ensures proper rendering on all screen sizes -->
+    <title>TaskFlow | Home</title> <!-- Title shown in the browser tab -->
+    <link rel="stylesheet" href="style.css"> <!-- Links the external CSS file for styling -->
+</head>
+<body> <!-- Main visible content of the page -->
+
+    <nav class="navbar"> <!-- Navigation bar container -->
+        <div class="logo">TaskFlow</div> <!-- App name/logo displayed on the left -->
+        <div class="avatar">S</div> <!-- User's avatar placeholder (S for Sarfaras) on the right -->
+    </nav> <!-- End of navigation bar -->
+
+    <main class="dashboard-container"> <!-- Main content wrapper for the dashboard -->
+        
+        <header class="dashboard-header"> <!-- Dashboard title section -->
+            <h1>Your Boards</h1> <!-- Main heading of the page -->
+        </header>
+
+        <section class="board-grid"> <!-- Grid display for the user's boards -->
+
+            <!-- Example Board 1: Marketing Campaign -->
+            <a href="board.html?id=1" style="text-decoration: none;"> <!-- Link to the board view page -->
+                <div class="board-card"> <!-- Container for board card -->
+                    <h3>Marketing Campaign</h3> <!-- Title of the board -->
+                </div>
+            </a>
+
+            <!-- Example Board 2: Product Development -->
+            <a href="board.html?id=2" style="text-decoration: none;"> <!-- Link to second board -->
+                <div class="board-card" style="background-color: #51e898;"> <!-- Overriding color for variety -->
+                    <h3>Product Development</h3> <!-- Title of the board -->
+                </div>
+            </a>
+
+            <!-- Example Board 3: Personal Tasks -->
+            <a href="board.html?id=3" style="text-decoration: none;"> <!-- Link to third board -->
+                <div class="board-card" style="background-color: #ff7452;"> <!-- Different card color -->
+                    <h3>Personal Tasks</h3> <!-- Title of the board -->
+                </div>
+            </a>
+
+            <!-- Specialized "Create New Board" card -->
+            <div class="board-card create-board-card"> <!-- Applying special styling class -->
+                + Create New Board <!-- Descriptive text for the action -->
+            </div>
+
+        </section> <!-- End of the grid section -->
+
+    </main> <!-- End of primary page content -->
+
+</body>
+</html>

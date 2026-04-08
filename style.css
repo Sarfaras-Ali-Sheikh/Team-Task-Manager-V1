@@ -1,0 +1,220 @@
+/* Resetting default browser margins and paddings for a clean slate */
+* {
+    margin: 0; /* Removing default margin */
+    padding: 0; /* Removing default padding */
+    box-sizing: border-box; /* Ensuring padding doesn't affect element width/height */
+}
+
+/* Defining global variables for consistent colors and spacing */
+:root {
+    --primary-blue: #0066cc; /* Main accent color used for buttons and active states */
+    --hover-blue: #0052a3; /* Darker shade of blue for hover effects */
+    --bg-light: #f4f5f7; /* Soft background color for the board area */
+    --white: #ffffff; /* Pure white for cards and high-contrast elements */
+    --text-main: #172b4d; /* Dark gray for primary text */
+    --text-secondary: #5e6c84; /* Lighter gray for secondary text and hints */
+    --border-color: #dfe1e6; /* Subtle border color for consistency */
+    --shadow-none: none; /* Explicitly defining no shadows as per requirements */
+    --border-radius: 8px; /* Standard rounded corners for all elements */
+}
+
+/* Base styles for the entire body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern, clean font system */
+    background-color: var(--white); /* Default white background for the dashboard */
+    color: var(--text-main); /* Setting default text color */
+    line-height: 1.5; /* Improving readability with standard line height */
+    overflow-x: hidden; /* Preventing horizontal scroll on the dashboard page */
+}
+
+/* Navbar component styling */
+.navbar {
+    display: flex; /* Using Flexbox for alignment */
+    justify-content: space-between; /* Placing logo on left and avatar on right */
+    align-items: center; /* Center-aligning items vertically */
+    padding: 10px 24px; /* Standard navbar padding */
+    border-bottom: 1px solid var(--border-color); /* Subtle border at the bottom */
+    background-color: var(--white); /* White background for the navbar */
+}
+
+/* Logo styling inside the navbar */
+.logo {
+    font-size: 20px; /* Large font size for the logo */
+    font-weight: bold; /* Bold weight for emphasis */
+    color: var(--primary-blue); /* Using the accent color for the logo */
+}
+
+/* User avatar placeholder */
+.avatar {
+    width: 32px; /* Fixed width for the avatar circle */
+    height: 32px; /* Fixed height for the avatar circle */
+    border-radius: 50%; /* Making it a perfect circle */
+    background-color: var(--border-color); /* Light gray placeholder color */
+    display: flex; /* To center the initial letter */
+    justify-content: center; /* Centering horizontally */
+    align-items: center; /* Centering vertically */
+    font-weight: bold; /* Bold letter */
+    font-size: 14px; /* Smaller font for initials */
+}
+
+/* Main content area for the dashboard */
+.dashboard-container {
+    max-width: 1200px; /* Limiting width for desktop browsers */
+    margin: 40px auto; /* Centering the container with top margin */
+    padding: 0 24px; /* Internal side padding */
+}
+
+/* Header section in dashboard */
+.dashboard-header {
+    margin-bottom: 24px; /* Space below the dashboard title */
+}
+
+/* Grid layout for displaying board cards */
+.board-grid {
+    display: grid; /* Using CSS Grid */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Responsive columns with minimum width */
+    gap: 20px; /* Space between board items */
+}
+
+/* Individual board card styling */
+.board-card {
+    background-color: var(--primary-blue); /* Solid blue background for the card */
+    color: var(--white); /* White text for contrast */
+    padding: 20px; /* Internal padding */
+    border-radius: var(--border-radius); /* Rounded corners */
+    height: 120px; /* Fixed height for rectangular look */
+    cursor: pointer; /* Change cursor to pointer to indicate clickability */
+    transition: background-color 0.2s; /* Smooth color transition on hover */
+    display: flex; /* To align title */
+    flex-direction: column; /* Vertical flow */
+}
+
+/* Hover effect for board cards */
+.board-card:hover {
+    background-color: var(--hover-blue); /* Darker blue when hovering */
+}
+
+/* Style for "Create New Board" card */
+.create-board-card {
+    background-color: var(--bg-light); /* Light gray background */
+    color: var(--text-secondary); /* Lighter gray text */
+    display: flex; /* Flexbox for centering */
+    justify-content: center; /* Horizontally center */
+    align-items: center; /* Vertically center */
+    border: 2px dashed var(--border-color); /* Dashed border for visual cue */
+    font-weight: 500; /* Medium font weight */
+}
+
+/* Hover effect for create card */
+.create-board-card:hover {
+    background-color: #ebecf0; /* Slightly darker gray on hover */
+    border-color: var(--text-secondary); /* Darker border on hover */
+}
+
+/* --- Kanban Board View Specific Styles --- */
+
+/* Main board container for Kanban view */
+.board-view-container {
+    background-color: var(--bg-light); /* Soft background as requested */
+    display: flex; /* Flex layout for side-by-side lists */
+    flex-direction: column; /* Header and Board Area top-to-bottom */
+    height: calc(100vh - 53px); /* Full height minus navbar height */
+}
+
+/* The horizontal scrolling area for lists */
+.board-canvas {
+    display: flex; /* Horizontal flow for lists */
+    align-items: flex-start; /* Lists align to the top */
+    padding: 12px; /* Padding around the board */
+    overflow-x: auto; /* Enable horizontal scrolling if content overflows */
+    flex-grow: 1; /* Take up all remaining space */
+}
+
+/* Individual List styling */
+.kanban-list {
+    background-color: #ebecf0; /* Light grayish-blue for lists */
+    min-width: 272px; /* Fixed width similar to Trello */
+    max-width: 272px; /* Prevents lists from growing too wide */
+    border-radius: var(--border-radius); /* Rounded corners */
+    margin: 0 6px; /* Space between side-by-side lists */
+    padding: 10px; /* Padding inside the list container */
+    display: flex; /* Vertical layout for content */
+    flex-direction: column; /* Column flow */
+    max-height: 100%; /* Ensure list doesn't exceed canvas height */
+}
+
+/* List title section */
+.list-header {
+    display: flex; /* Flex layout */
+    justify-content: space-between; /* Title on left, actions on right */
+    align-items: center; /* Vertically center */
+    padding: 4px 8px; /* Padding for the header */
+    font-weight: 600; /* Bold title */
+    cursor: default; /* Regular pointer */
+}
+
+/* Container for cards within a list */
+.cards-container {
+    flex-grow: 1; /* Allows the container to grow */
+    overflow-y: auto; /* Scroll vertically if many cards exist */
+    min-height: 1px; /* Important for empty list drag target */
+    padding: 2px 4px; /* Small inner padding */
+}
+
+/* Card styling */
+.kanban-card {
+    background-color: var(--white); /* Clean white background */
+    border-radius: 8px; /* Matching border radius */
+    padding: 10px 12px; /* Standard internal padding */
+    margin-bottom: 8px; /* Space between cards */
+    border-bottom: 1px solid var(--border-color); /* Subtle shadow effect using border */
+    position: relative; /* For the colored label bar positioning */
+    cursor: grab; /* Indicates draggable nature */
+}
+
+/* Active card when being dragged */
+.kanban-card:active {
+    cursor: grabbing; /* Show grabbing icon when clicked */
+}
+
+/* Thin colored label bar at the top of cards */
+.card-label {
+    height: 4px; /* Thin strip of color */
+    width: 40px; /* Fixed small width */
+    border-radius: 2px; /* Slightly rounded edges */
+    background-color: var(--primary-blue); /* Default blue color */
+    margin-bottom: 8px; /* Space between label and title */
+}
+
+/* Add a card button at bottom of list */
+.add-card-btn, .add-list-btn {
+    border: none; /* No border for button */
+    background: transparent; /* Transparent by default */
+    color: var(--text-secondary); /* Muted text color */
+    padding: 8px; /* Padding around text */
+    text-align: left; /* Text aligned to start */
+    border-radius: var(--border-radius); /* Rounded corners */
+    cursor: pointer; /* Clickable */
+    width: 100%; /* Full width within list */
+    font-size: 14px; /* Slightly smaller text */
+}
+
+/* Hover effect for add buttons */
+.add-card-btn:hover {
+    background-color: rgba(9, 30, 66, 0.08); /* Subtle gray on hover */
+    color: var(--text-main); /* Darker text */
+}
+
+/* Specialized add list button */
+.add-list-btn {
+    background-color: rgba(255, 255, 255, 0.24); /* Semi-transparent white */
+    color: var(--white); /* White text contrast */
+    min-width: 272px; /* Same width as lists */
+    height: fit-content; /* Adjust height based on content */
+    margin: 0 6px; /* Alignment with lists */
+}
+
+/* Hover for add list button */
+.add-list-btn:hover {
+    background-color: rgba(255, 255, 255, 0.32); /* Slightly more opaque */
+}

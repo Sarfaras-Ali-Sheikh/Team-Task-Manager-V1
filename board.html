@@ -1,0 +1,76 @@
+<!DOCTYPE html> <!-- Declares this file as an HTML5 document -->
+<html lang="en"> <!-- Root element specify language as English -->
+<head> <!-- Head section for metadata and links -->
+    <meta charset="UTF-8"> <!-- Sets character encoding to UTF-8 for special characters -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ensures proper rendering on all screen sizes -->
+    <title>TaskFlow | Board</title> <!-- Title shown in the browser tab -->
+    <link rel="stylesheet" href="style.css"> <!-- Links the external CSS file for styling -->
+</head>
+<body class="board-view-container"> <!-- Main visible content with board-specific background -->
+
+    <nav class="navbar"> <!-- Navigation bar container -->
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">TaskFlow</a> <!-- Link logo back to dashboard -->
+        </div>
+        <div class="avatar" onclick="window.location.href='index.html'">S</div> <!-- User's avatar placeholder (S for Sarfaras) -->
+    </nav> <!-- End of navigation bar -->
+
+    <div class="board-canvas" id="boardCanvas"> <!-- The horizontal scrolling area for lists -->
+
+        <!-- List 1: TO DO -->
+        <div class="kanban-list" id="list-todo"> <!-- List container for "TO DO" cards -->
+            <div class="list-header"> <!-- Container for list title and menu -->
+                <span>TO DO</span> <!-- Text for the list header -->
+                <span style="font-size: 12px; color: var(--text-secondary);">...</span> <!-- Action icon placeholder -->
+            </div>
+            <div class="cards-container" id="cards-todo"> <!-- Target area for dragging cards into -->
+                <!-- Card 1 -->
+                <div class="kanban-card" draggable="true" id="card-1"> <!-- Draggable card element -->
+                    <div class="card-label" style="background-color: #4bce97;"></div> <!-- Green colored label bar -->
+                    <p>Design system audit</p> <!-- Main title/text of the card -->
+                </div>
+                <!-- Card 2 -->
+                <div class="kanban-card" draggable="true" id="card-2"> <!-- Second draggable card -->
+                    <div class="card-label" style="background-color: #f5cd47;"></div> <!-- Yellow colored label bar -->
+                    <p>Review API Documentation</p> <!-- Card text -->
+                </div>
+            </div>
+            <button class="add-card-btn" onclick="addCard('cards-todo')">+ Add a card</button> <!-- Button to trigger card creation -->
+        </div>
+
+        <!-- List 2: IN PROGRESS -->
+        <div class="kanban-list" id="list-inprogress"> <!-- List container for "IN PROGRESS" -->
+            <div class="list-header"> <!-- Header for In Progress list -->
+                <span>IN PROGRESS</span> <!-- List title -->
+                <span style="font-size: 12px; color: var(--text-secondary);">...</span> <!-- Action placeholder -->
+            </div>
+            <div class="cards-container" id="cards-inprogress"> <!-- Target for cards in progress -->
+                <!-- Card 3 -->
+                <div class="kanban-card" draggable="true" id="card-3"> <!-- Draggable card for bug investigation -->
+                    <div class="card-label" style="background-color: #f87462;"></div> <!-- Red colored label bar -->
+                    <p>Checkout bug investigation</p> <!-- Description -->
+                </div>
+            </div>
+            <button class="add-card-btn" onclick="addCard('cards-inprogress')">+ Add a card</button> <!-- Interaction button -->
+        </div>
+
+        <!-- List 3: DONE -->
+        <div class="kanban-list" id="list-done"> <!-- List container for completed items -->
+            <div class="list-header"> <!-- Header for Done list -->
+                <span>DONE</span> <!-- List title -->
+                <span style="font-size: 12px; color: var(--text-secondary);">...</span> <!-- Action placeholder -->
+            </div>
+            <div class="cards-container" id="cards-done"> <!-- Target for finished tasks -->
+                <!-- Empty list to demonstrate drag target -->
+            </div>
+            <button class="add-card-btn" onclick="addCard('cards-done')">+ Add a card</button> <!-- Button to add card to done list -->
+        </div>
+
+        <!-- Add Another List Placeholder -->
+        <button class="add-list-btn" onclick="addList()">+ Add another list</button> <!-- Button to append a new list to the board -->
+
+    </div> <!-- End of board canvas area -->
+
+    <script src="script.js"></script> <!-- Link to external JavaScript file for interactive logic -->
+</body>
+</html>
